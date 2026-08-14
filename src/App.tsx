@@ -1,9 +1,10 @@
 import { Route, Routes } from "react-router-dom"
+import { lazy } from "react"
 import Navbar from "./components/Navbar"
-import Home from "./pages/Home"
-import Cart from "./pages/Cart"
-import Auth from "./pages/Auth"
-import ProductDetail from "./pages/ProductDetail"
+const Home = lazy(() => import("./pages/Home"))
+const Cart = lazy(() => import("./pages/Cart"))
+const Auth = lazy(() => import("./pages/Auth"))
+const ProductDetail = lazy(() => import("./pages/ProductDetail"))
 
 const App = () => {
   return (

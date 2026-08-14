@@ -20,3 +20,5 @@ export const getProductFromCategory = (category:string) => {
 export const getProductFromSearch = (search:string) => {
   return api.get<ProductResponse>(`/products/search?q=${search}`);
 };
+
+

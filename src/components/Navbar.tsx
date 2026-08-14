@@ -9,7 +9,7 @@ const Navbar = () => {
   const handleSearchProduct = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     setSearchedInputValue(e.target.value);
-    
+
   };
 
   const searchParamRequestCall = () => {
@@ -62,7 +62,7 @@ const Navbar = () => {
               `p-2 text-amber-50 font-bold ${isActive ? "bg-yellow-300" : ""}`
             }
           >
-            Auth
+            Sign In
           </NavLink>
         </div>
       </div>

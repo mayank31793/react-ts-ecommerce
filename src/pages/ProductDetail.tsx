@@ -9,6 +9,8 @@ const ProductDetail = () => {
   const [activeImage, setActiveImage] = useState<string>();
   const [showimageCarousel, setShowimageCarousel] = useState<boolean>(false);
   const reviewSection = useRef<HTMLDivElement>(null);
+  const [itemCount, setItemCount] = useState<number>(1);
+  const [isItemAddedInCart, setIsItemAddedInCart] = useState<boolean>(false);
 
   useEffect(() => {
     if (!id) return;
@@ -22,7 +24,17 @@ const ProductDetail = () => {
   }, [id]);
 
   const addToCart = () => {
-    console.log("added to cart");
+    setIsItemAddedInCart(true)
+  };
+
+  const handleIncrementCount = () => {
+    setItemCount(itemCount + 1);
+  };
+
+  const handleDecrementCount = () => {
+    if (itemCount != 1) {
+      setItemCount(itemCount - 1);
+    }
   };
 
   const handleSelectedImage = (imgSrc: string) => {
@@ -67,11 +79,16 @@ const ProductDetail = () => {
           <div className="text-2xl">{productDetail?.title}</div>
           <div className="text">{productDetail?.description}</div>
           <div className="font-bold">{productDetail?.price}</div>
+          <div className="flex justify-start">
+            <button onClick={handleDecrementCount} className="bg-gray-500 w-5 h-5 text-indigo-50 cursor-pointer font-bold flex items-center justify-center">-</button>
+            <input type="number" value={itemCount} className="w-10 h-5 border [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none text-center"/>
+            <button onClick={handleIncrementCount} className="bg-gray-500 w-5 h-5 text-indigo-50 cursor-pointer font-bold flex items-center justify-center">+</button>
+          </div>
           <button
             onClick={addToCart}
-            className="rounded-xs bg-amber-600 px-3 py-1 border-amber-900 cursor-pointer"
+            className="rounded-xs bg-amber-600 px-3 py-1 border-amber-900 cursor-pointer mt-3"
           >
-            Add To Cart
+            {isItemAddedInCart ?"Added in Cart" :"Add To Cart"}
           </button>
         </div>
       </div>
