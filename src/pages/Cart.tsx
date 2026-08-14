@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ProductDetail } from "../types/productsApiType";
+import CartIcon from "../svg/EmptyCart";
 
 const Cart = () => {
   const [product, setProduct] = useState<ProductDetail | null>(() => {
@@ -29,7 +30,10 @@ const Cart = () => {
 
         </div>
       </div> :
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gray-50">
+        <div className="h-16 w-16 fill-gray-300">
+          <CartIcon />
+        </div>
         <p className="text-gray-500">No Item in cart</p>
       </div>}
     </>
