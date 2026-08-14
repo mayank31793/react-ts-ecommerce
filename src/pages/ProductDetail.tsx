@@ -49,62 +49,96 @@ const ProductDetail = () => {
 
   return (
     <>
-      <div className="grid grid-cols-2">
-        <div>
+      <div className="min-h-screen bg-gray-50 px-6 py-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
           <div>
-            <img src={activeImage} />
-          </div>
-          {showimageCarousel && (
-            <div>
-              <div className="flex items-center justify-center gap-2">
-                {productDetail?.images.map((res) => (
-                  <div
-                    className="w-[150px] h-[150px]"
-                    onClick={() => handleSelectedImage(res)}
-                  >
-                    <img src={res} />
-                  </div>
-                ))}
-              </div>
+            <div className="flex h-96 items-center justify-center rounded-lg border border-gray-200 bg-white p-4">
+              <img
+                src={activeImage}
+                className="max-h-full max-w-full object-contain"
+              />
             </div>
-          )}
+            {showimageCarousel && (
+              <div>
+                <div className="mt-4 flex items-center justify-center gap-2">
+                  {productDetail?.images.map((res) => (
+                    <div
+                      className={`h-[80px] w-[80px] cursor-pointer overflow-hidden rounded-md border p-1 transition-colors duration-200 ${activeImage === res ? "border-blue-600" : "border-gray-200 hover:border-gray-400"}`}
+                      onClick={() => handleSelectedImage(res)}
+                    >
+                      <img
+                        src={res}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="relative rounded-lg border border-gray-200 bg-white p-6">
+            <div
+              className="absolute top-4 right-4 cursor-pointer text-sm text-blue-600 underline"
+              onClick={getReviews}
+            >
+              Reviews {productDetail?.reviews.length}
+            </div>
+            <div className="pr-24 text-2xl font-bold text-gray-900">
+              {productDetail?.title}
+            </div>
+            <div className="text mt-3 text-sm text-gray-600">
+              {productDetail?.description}
+            </div>
+            <div className="mt-4 text-2xl font-bold text-gray-900">
+              {`$ ${productDetail?.price}`}
+            </div>
+            <div className="mt-4 flex justify-start">
+              <button
+                onClick={handleDecrementCount}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-l-md bg-gray-600 font-bold text-white hover:bg-gray-700"
+              >
+                -
+              </button>
+              <input
+                type="number"
+                value={itemCount}
+                className="h-8 w-12 border-y border-gray-300 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
+              <button
+                onClick={handleIncrementCount}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-r-md bg-gray-600 font-bold text-white hover:bg-gray-700"
+              >
+                +
+              </button>
+            </div>
+            <button
+              onClick={addToCart}
+              className="mt-4 cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700"
+            >
+              {isItemAddedInCart ? "Added in Cart" : "Add To Cart"}
+            </button>
+          </div>
         </div>
-        <div className="relative">
-          <div
-            className="absolute top-2 right-2 cursor-pointer text-blue-400 underline"
-            onClick={getReviews}
-          >
-            Reviews {productDetail?.reviews.length}
+        <div className="review section mt-10" ref={reviewSection}>
+          <h1 className="mb-4 text-xl font-bold text-gray-900">Reviews</h1>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {productDetail?.reviews.map((res) => (
+              <div className="relative rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <p className="font-semibold text-gray-900">
+                  {res.reviewerName}
+                </p>
+                <p className="mt-1 text-sm text-gray-600">{res.comment}</p>
+                <p className="mt-2 text-xs text-gray-400">
+                  Reviewed On {new Date(res.date).toLocaleDateString()}
+                </p>
+                <p className="absolute top-4 right-4 text-sm font-medium text-blue-600">
+                  {" "}
+                  {`Rating: (${res.rating}/5)`}
+                </p>
+              </div>
+            ))}
           </div>
-          <div className="text-2xl">{productDetail?.title}</div>
-          <div className="text">{productDetail?.description}</div>
-          <div className="font-bold">{productDetail?.price}</div>
-          <div className="flex justify-start">
-            <button onClick={handleDecrementCount} className="bg-gray-500 w-5 h-5 text-indigo-50 cursor-pointer font-bold flex items-center justify-center">-</button>
-            <input type="number" value={itemCount} className="w-10 h-5 border [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none text-center"/>
-            <button onClick={handleIncrementCount} className="bg-gray-500 w-5 h-5 text-indigo-50 cursor-pointer font-bold flex items-center justify-center">+</button>
-          </div>
-          <button
-            onClick={addToCart}
-            className="rounded-xs bg-amber-600 px-3 py-1 border-amber-900 cursor-pointer mt-3"
-          >
-            {isItemAddedInCart ?"Added in Cart" :"Add To Cart"}
-          </button>
         </div>
-      </div>
-      <div className="review section" ref={reviewSection}>
-        <h1 className="ml-2">Reviews</h1>
-        {productDetail?.reviews.map((res) => (
-          <div className="border m-2 rounded-2xl p-3 relative">
-            <p>{res.reviewerName}</p>
-            <p>{res.comment}</p>
-            <p>Reviewed On {new Date(res.date).toLocaleDateString()}</p>
-            <p className="absolute top-2 right-2">
-              {" "}
-              {`Rating: (${res.rating}/5)`}
-            </p>
-          </div>
-        ))}
       </div>
     </>
   );
