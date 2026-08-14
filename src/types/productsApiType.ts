@@ -20,11 +20,12 @@ export interface reviewDetail{
 }
 
 export interface ProductDetail {
-  title:string,
-  description:string,
-  price:number,
-  images:string[],
-  reviews:reviewDetail[]
+  title?:string,
+  description?:string,
+  price?:number,
+  images?:string[],
+  reviews?:reviewDetail[],
+  itemCount?:number
 }
 
 export interface ProductsCategory {

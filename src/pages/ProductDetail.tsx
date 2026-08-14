@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getProductById } from "../api/productsApi";
 import type { ProductDetail } from "../types/productsApiType";
 
@@ -24,7 +24,19 @@ const ProductDetail = () => {
   }, [id]);
 
   const addToCart = () => {
-    setIsItemAddedInCart(true)
+    const addedItem: ProductDetail[] = [{ ...productDetail, itemCount: itemCount }];
+    if (!localStorage.getItem("cartItems")) {
+      localStorage.setItem("cartItems", JSON.stringify(addedItem));
+      setIsItemAddedInCart(true);
+    }
+    else{
+      console.log(JSON.parse(localStorage.getItem('cartItems'),addedItem))
+      console.log(addedItem)
+      const newArr:ProductDetail[]= [...JSON.parse(localStorage.getItem('cartItems')),...addedItem]
+      console.log('newArr',newArr)
+      localStorage.setItem("cartItems", JSON.stringify(newArr));
+      setIsItemAddedInCart(true)
+    }
   };
 
   const handleIncrementCount = () => {
@@ -66,10 +78,7 @@ const ProductDetail = () => {
                       className={`h-[80px] w-[80px] cursor-pointer overflow-hidden rounded-md border p-1 transition-colors duration-200 ${activeImage === res ? "border-blue-600" : "border-gray-200 hover:border-gray-400"}`}
                       onClick={() => handleSelectedImage(res)}
                     >
-                      <img
-                        src={res}
-                        className="h-full w-full object-contain"
-                      />
+                      <img src={res} className="h-full w-full object-contain" />
                     </div>
                   ))}
                 </div>
@@ -115,7 +124,11 @@ const ProductDetail = () => {
               onClick={addToCart}
               className="mt-4 cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700"
             >
-              {isItemAddedInCart ? "Added in Cart" : "Add To Cart"}
+              {isItemAddedInCart ? (
+                <Link to="/cart">Go to Cart</Link>
+              ) : (
+                "Add To Cart"
+              )}
             </button>
           </div>
         </div>
