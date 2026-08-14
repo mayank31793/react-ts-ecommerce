@@ -20,30 +20,30 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="flex justify-between px-4 py-2 bg-yellow-700">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-gray-900 px-6 py-3 shadow-sm">
         <div>
-          <h1 className="text-black text-2xl font-bold">Shop</h1>
+          <h1 className="text-2xl font-bold text-white">Shop</h1>
         </div>
-        <div className="relative">
+        <div className="relative w-80">
           <input
             type="text"
             value={searchedInputValue}
-            className="bg-amber-100 rounded-2xl w-80 h-8 focus pl-3"
+            className="h-10 w-full rounded-full bg-white pl-4 pr-10 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Search Products"
             onChange={(e) => handleSearchProduct(e)}
           />
           <div
-            className="w-7 h-7 absolute top-0 right-1 cursor-pointer"
+            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center text-gray-500 transition-colors duration-200 hover:text-blue-600"
             onClick={searchParamRequestCall}
           >
             <Search />
           </div>
         </div>
-        <div>
+        <div className="flex items-center gap-1">
           <NavLink
             to="/"
             className={({ isActive }) =>
-              `p-2 text-amber-50 font-bold ${isActive ? "bg-yellow-300" : ""}`
+              `rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${isActive ? "bg-blue-600 text-white" : "text-gray-200 hover:bg-gray-800 hover:text-white"}`
             }
           >
             Home
@@ -51,7 +51,7 @@ const Navbar = () => {
           <NavLink
             to="/cart"
             className={({ isActive }) =>
-              `p-2 text-amber-50 font-bold ${isActive ? "bg-yellow-300" : ""}`
+              `rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${isActive ? "bg-blue-600 text-white" : "text-gray-200 hover:bg-gray-800 hover:text-white"}`
             }
           >
             Cart
@@ -59,7 +59,7 @@ const Navbar = () => {
           <NavLink
             to="/auth"
             className={({ isActive }) =>
-              `p-2 text-amber-50 font-bold ${isActive ? "bg-yellow-300" : ""}`
+              `rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${isActive ? "bg-blue-600 text-white" : "text-gray-200 hover:bg-gray-800 hover:text-white"}`
             }
           >
             Sign In
